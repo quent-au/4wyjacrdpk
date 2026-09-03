@@ -38,15 +38,15 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className="mx-auto w-full max-w-3xl animate-rise px-4 py-10 sm:px-6">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-500/20 bg-slate-100/5 px-3 py-1 text-[11px] text-slate-300">
-        <Sparkles className="size-3 text-sky-300" />
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-[11px] text-neutral-600">
+        <Sparkles className="size-3 text-neutral-900" />
         Two agents, one audit trail
       </span>
 
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
+      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
         Assess a planning case against the policies that actually apply.
       </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600">
         Upload a case folder or ZIP archive. The reader agent works through the submitted documents
         and consultation replies, then the determination agent drafts a recommendation with reasons
         and conditions for you to confirm.
@@ -64,15 +64,15 @@ export function EmptyState({
 
       <div className="mt-8 grid gap-3 sm:grid-cols-3">
         {STAGES.map((stage, index) => (
-          <div key={stage.title} className="panel rounded-2xl p-4">
+          <div key={stage.title} className="panel rounded-2xl p-4 shadow-sm">
             <div className="flex items-center gap-2">
-              <span className="grid size-7 place-items-center rounded-lg bg-slate-100/8 text-sky-300">
+              <span className="grid size-7 place-items-center rounded-lg bg-neutral-100 text-neutral-900">
                 {stage.icon}
               </span>
-              <span className="font-mono text-[11px] text-slate-500">0{index + 1}</span>
+              <span className="font-mono text-[11px] text-neutral-400">0{index + 1}</span>
             </div>
-            <p className="mt-3 text-sm font-medium text-slate-100">{stage.title}</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{stage.body}</p>
+            <p className="mt-3 text-sm font-medium text-neutral-900">{stage.title}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-neutral-600">{stage.body}</p>
           </div>
         ))}
       </div>
@@ -80,20 +80,20 @@ export function EmptyState({
       <button
         type="button"
         onClick={onOpenAutomations}
-        className="mt-6 flex w-full items-center gap-3 rounded-2xl border border-violet-400/20 bg-violet-400/5 px-4 py-3 text-left transition hover:border-violet-400/40 hover:bg-violet-400/10"
+        className="mt-6 flex w-full items-center gap-3 rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-left transition hover:border-neutral-300 hover:bg-neutral-100"
       >
-        <span className="grid size-9 place-items-center rounded-xl bg-violet-400/15 text-violet-200">
+        <span className="grid size-9 place-items-center rounded-xl bg-white text-neutral-900 shadow-sm">
           <Inbox className="size-4" />
         </span>
         <span className="min-w-0">
-          <span className="block text-sm font-medium text-slate-100">
+          <span className="block text-sm font-medium text-neutral-900">
             Set up an email automation
           </span>
-          <span className="block truncate text-xs text-slate-400">
+          <span className="block truncate text-xs text-neutral-600">
             Two mailboxes are connected in this demo and five messages are waiting to be analysed.
           </span>
         </span>
-        <span className="ml-auto shrink-0 text-xs text-violet-200">Open panel</span>
+        <span className="ml-auto shrink-0 text-xs font-medium text-neutral-900">Open panel</span>
       </button>
     </div>
   );

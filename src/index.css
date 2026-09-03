@@ -41,13 +41,13 @@
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgb(56 189 248 / 0.45);
+    box-shadow: 0 0 0 0 rgb(23 23 23 / 0.18);
   }
   70% {
-    box-shadow: 0 0 0 7px rgb(56 189 248 / 0);
+    box-shadow: 0 0 0 7px rgb(23 23 23 / 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(56 189 248 / 0);
+    box-shadow: 0 0 0 0 rgb(23 23 23 / 0);
   }
 }
 
@@ -60,19 +60,19 @@
 
   body {
     margin: 0;
-    background-color: #05070d;
-    color: var(--color-slate-100);
+    background-color: #ffffff;
+    color: var(--color-neutral-900);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: rgb(129 140 248 / 0.35);
+    background: rgb(23 23 23 / 0.12);
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(148 163 184 / 0.25) transparent;
+    scrollbar-color: rgb(115 115 115 / 0.35) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -81,12 +81,12 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background: rgb(148 163 184 / 0.22);
+    background: rgb(115 115 115 / 0.3);
     border-radius: 999px;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: rgb(148 163 184 / 0.38);
+    background: rgb(115 115 115 / 0.5);
   }
 
   *::-webkit-scrollbar-track {
@@ -96,13 +96,11 @@
 
 @utility app-backdrop {
   background:
-    radial-gradient(900px 520px at 12% -8%, rgb(56 189 248 / 0.16), transparent 65%),
-    radial-gradient(760px 480px at 88% 4%, rgb(139 92 246 / 0.16), transparent 62%),
-    radial-gradient(700px 700px at 60% 110%, rgb(16 185 129 / 0.08), transparent 60%), #05070d;
+    radial-gradient(820px 460px at 12% -10%, rgb(23 23 23 / 0.035), transparent 60%),
+    radial-gradient(720px 420px at 88% 0%, rgb(23 23 23 / 0.03), transparent 58%), #ffffff;
 }
 
 @utility panel {
-  border: 1px solid rgb(148 163 184 / 0.12);
-  background: rgb(15 23 42 / 0.55);
-  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-neutral-200);
+  background: #ffffff;
 }

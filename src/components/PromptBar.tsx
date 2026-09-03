@@ -41,7 +41,7 @@ export function PromptBar({
   const locked = phase !== 'idle';
 
   return (
-    <div className="shrink-0 border-t border-slate-500/12 bg-slate-950/45 px-4 pb-4 pt-3 backdrop-blur-md sm:px-6">
+    <div className="shrink-0 border-t border-neutral-200 bg-white/90 px-4 pb-4 pt-3 backdrop-blur-md sm:px-6">
       <div className="mx-auto w-full max-w-3xl">
         {phase === 'idle' && (
           <div className="mb-2.5 flex flex-wrap gap-1.5">
@@ -50,7 +50,7 @@ export function PromptBar({
                 key={suggestion}
                 type="button"
                 onClick={() => onChange(suggestion)}
-                className="rounded-full border border-slate-500/20 bg-slate-100/4 px-3 py-1.5 text-[11px] text-slate-400 transition hover:border-sky-400/35 hover:text-sky-100"
+                className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-[11px] text-neutral-600 transition hover:border-neutral-300 hover:text-neutral-900"
               >
                 {suggestion}
               </button>
@@ -59,8 +59,8 @@ export function PromptBar({
         )}
 
         <div
-          className={`panel rounded-2xl px-3 py-2.5 transition ${
-            locked ? 'opacity-70' : 'focus-within:border-sky-400/40'
+          className={`panel rounded-2xl px-3 py-2.5 shadow-sm transition ${
+            locked ? 'opacity-70' : 'focus-within:border-neutral-400'
           }`}
         >
           <textarea
@@ -82,7 +82,7 @@ export function PromptBar({
                   ? 'Reset the case to start another assessment…'
                   : 'Ask for an assessment, or describe what to check…'
             }
-            className="w-full resize-none bg-transparent px-1 text-sm leading-relaxed text-slate-100 placeholder:text-slate-500 focus:outline-none"
+            className="w-full resize-none bg-transparent px-1 text-sm leading-relaxed text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
           />
 
           <div className="mt-1.5 flex items-center gap-1.5">
@@ -90,7 +90,7 @@ export function PromptBar({
               type="button"
               onClick={onPickFolder}
               disabled={locked}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-[11px] text-slate-300 transition hover:border-sky-400/40 hover:text-sky-100 disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[11px] text-neutral-700 transition hover:border-neutral-400 hover:bg-neutral-100 disabled:opacity-40"
             >
               <FolderUp className="size-3.5" />
               Folder
@@ -99,19 +99,19 @@ export function PromptBar({
               type="button"
               onClick={onPickZip}
               disabled={locked}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-[11px] text-slate-300 transition hover:border-sky-400/40 hover:text-sky-100 disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[11px] text-neutral-700 transition hover:border-neutral-400 hover:bg-neutral-100 disabled:opacity-40"
             >
               <FileArchive className="size-3.5" />
               ZIP
             </button>
-            <span className="ml-1 hidden truncate text-[11px] text-slate-500 sm:inline">
+            <span className="ml-1 hidden truncate text-[11px] text-neutral-400 sm:inline">
               Reader + determination agents · Doncaster Local Plan
             </span>
             <button
               type="button"
               onClick={onSubmit}
               disabled={locked}
-              className="ml-auto grid size-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 text-slate-950 transition hover:brightness-110 disabled:opacity-40"
+              className="ml-auto grid size-8 shrink-0 place-items-center rounded-xl bg-neutral-900 text-white transition hover:bg-neutral-800 disabled:opacity-40"
               aria-label="Run assessment"
             >
               {busy ? (
@@ -123,7 +123,7 @@ export function PromptBar({
           </div>
         </div>
 
-        <p className="mt-2 h-4 text-center text-[11px] text-slate-500">
+        <p className="mt-2 h-4 text-center text-[11px] text-neutral-400">
           {hint ?? 'Fully mocked for demonstration — no documents leave the browser.'}
         </p>
       </div>

@@ -24,13 +24,13 @@ const PHASE_LABEL: Record<RunPhase, string> = {
 };
 
 const PHASE_TONE: Record<RunPhase, string> = {
-  idle: 'border-slate-500/25 bg-slate-100/5 text-slate-300',
-  ingesting: 'border-sky-400/30 bg-sky-400/10 text-sky-200',
-  reading: 'border-sky-400/30 bg-sky-400/10 text-sky-200',
-  deciding: 'border-violet-400/30 bg-violet-400/10 text-violet-200',
-  review: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
-  confirmed: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
-  'changes-requested': 'border-orange-400/30 bg-orange-400/10 text-orange-200',
+  idle: 'border-neutral-300 bg-white text-neutral-600',
+  ingesting: 'border-neutral-900 bg-neutral-900 text-white',
+  reading: 'border-neutral-900 bg-neutral-900 text-white',
+  deciding: 'border-neutral-900 bg-neutral-900 text-white',
+  review: 'border-amber-300 bg-amber-50 text-amber-800',
+  confirmed: 'border-emerald-300 bg-emerald-50 text-emerald-800',
+  'changes-requested': 'border-orange-300 bg-orange-50 text-orange-800',
 };
 
 export function TopBar({
@@ -44,7 +44,7 @@ export function TopBar({
   onReset,
 }: TopBarProps) {
   return (
-    <header className="flex shrink-0 items-center gap-3 border-b border-slate-500/12 bg-slate-950/30 px-4 py-3 backdrop-blur-md sm:px-6">
+    <header className="flex shrink-0 items-center gap-3 border-b border-neutral-200 bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6">
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <span
@@ -57,18 +57,18 @@ export function TopBar({
             )}
             {PHASE_LABEL[phase]}
           </span>
-          <span className="hidden rounded-full border border-slate-500/20 px-2.5 py-1 text-[11px] text-slate-400 sm:inline">
+          <span className="hidden rounded-full border border-neutral-200 px-2.5 py-1 text-[11px] text-neutral-500 sm:inline">
             Demo · mocked agents
           </span>
         </div>
-        <p className="mt-1.5 truncate text-sm text-slate-400">
+        <p className="mt-1.5 truncate text-sm text-neutral-600">
           {activity || 'Upload a case folder or ZIP to begin an assessment.'}
         </p>
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
         {elapsed !== null && (
-          <span className="hidden font-mono text-xs text-slate-500 sm:inline">
+          <span className="hidden font-mono text-xs text-neutral-500 sm:inline">
             {formatDuration(elapsed)}
           </span>
         )}
@@ -76,7 +76,7 @@ export function TopBar({
           <button
             type="button"
             onClick={onSkip}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-xs text-slate-300 transition hover:border-sky-400/40 hover:text-sky-200"
+            className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-xs text-neutral-700 transition hover:border-neutral-400 hover:bg-neutral-100"
           >
             <FastForward className="size-3.5" />
             Fast-forward
@@ -86,7 +86,7 @@ export function TopBar({
           <button
             type="button"
             onClick={onReset}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-xs text-slate-300 transition hover:border-slate-400/40 hover:text-slate-100"
+            className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-xs text-neutral-700 transition hover:border-neutral-400 hover:bg-neutral-100"
           >
             <RotateCcw className="size-3.5" />
             Reset
@@ -95,7 +95,7 @@ export function TopBar({
         <button
           type="button"
           onClick={onToggleAutomations}
-          className="flex items-center gap-1.5 rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-xs text-slate-300 transition hover:border-violet-400/40 hover:text-violet-200"
+          className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-xs text-neutral-700 transition hover:border-neutral-400 hover:bg-neutral-100"
         >
           {automationsOpen ? (
             <PanelRightClose className="size-3.5" />

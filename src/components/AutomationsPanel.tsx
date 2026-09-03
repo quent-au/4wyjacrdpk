@@ -66,7 +66,7 @@ export function AutomationsPanel({
   return (
     <aside
       style={{ width: open ? width : 56 }}
-      className="relative hidden shrink-0 flex-col border-l border-slate-500/12 bg-slate-950/50 backdrop-blur-md transition-[width] duration-300 ease-out md:flex"
+      className="relative hidden shrink-0 flex-col border-l border-neutral-200 bg-neutral-50 transition-[width] duration-300 ease-out md:flex"
     >
       {open && (
         <div
@@ -74,7 +74,7 @@ export function AutomationsPanel({
             dragging.current = true;
             document.body.style.cursor = 'col-resize';
           }}
-          className="absolute inset-y-0 -left-1 z-10 w-2 cursor-col-resize transition hover:bg-violet-400/30"
+          className="absolute inset-y-0 -left-1 z-10 w-2 cursor-col-resize transition hover:bg-neutral-300"
           role="separator"
           aria-orientation="vertical"
           aria-label="Resize automations panel"
@@ -85,20 +85,20 @@ export function AutomationsPanel({
         <button
           type="button"
           onClick={onToggle}
-          className="group flex h-full w-full flex-col items-center gap-3 py-4 transition hover:bg-slate-100/4"
+          className="group flex h-full w-full flex-col items-center gap-3 py-4 transition hover:bg-neutral-100"
           aria-label="Expand automations panel"
         >
-          <ChevronsLeft className="size-4 text-slate-400 group-hover:text-violet-200" />
-          <span className="relative grid size-8 place-items-center rounded-xl bg-violet-400/15 text-violet-200">
+          <ChevronsLeft className="size-4 text-neutral-400 group-hover:text-neutral-900" />
+          <span className="relative grid size-8 place-items-center rounded-xl bg-neutral-900 text-white">
             <Inbox className="size-4" />
             {newCount > 0 && (
-              <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-violet-400 text-[9px] font-bold text-slate-950">
+              <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-[9px] font-bold text-neutral-900 shadow-sm ring-1 ring-neutral-300">
                 {newCount}
               </span>
             )}
           </span>
           <span
-            className="mt-1 text-[11px] font-medium tracking-wider text-slate-400 group-hover:text-slate-200"
+            className="mt-1 text-[11px] font-medium tracking-wider text-neutral-500 group-hover:text-neutral-900"
             style={{ writingMode: 'vertical-rl' }}
           >
             AUTOMATIONS
@@ -106,13 +106,13 @@ export function AutomationsPanel({
         </button>
       ) : (
         <>
-          <div className="flex shrink-0 items-center gap-2 border-b border-slate-500/12 px-4 py-3">
-            <span className="grid size-8 place-items-center rounded-xl bg-violet-400/15 text-violet-200">
+          <div className="flex shrink-0 items-center gap-2 border-b border-neutral-200 bg-white px-4 py-3">
+            <span className="grid size-8 place-items-center rounded-xl bg-neutral-900 text-white">
               <Zap className="size-4" />
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-slate-100">Automations</p>
-              <p className="truncate text-[11px] text-slate-400">
+              <p className="truncate text-sm font-medium text-neutral-900">Automations</p>
+              <p className="truncate text-[11px] text-neutral-500">
                 {connectors.filter((connector) => connector.connected).length} sources connected ·{' '}
                 {newCount} waiting
               </p>
@@ -120,7 +120,7 @@ export function AutomationsPanel({
             <button
               type="button"
               onClick={() => setWidth((prev) => (prev >= 600 ? DEFAULT_WIDTH : MAX_WIDTH))}
-              className="ml-auto rounded-lg border border-slate-500/20 p-1.5 text-slate-400 transition hover:border-violet-400/40 hover:text-violet-200"
+              className="ml-auto rounded-lg border border-neutral-300 p-1.5 text-neutral-600 transition hover:border-neutral-400 hover:bg-neutral-100"
               aria-label="Toggle panel width"
             >
               {width >= 600 ? (
@@ -132,7 +132,7 @@ export function AutomationsPanel({
             <button
               type="button"
               onClick={onToggle}
-              className="rounded-lg border border-slate-500/20 p-1.5 text-slate-400 transition hover:border-violet-400/40 hover:text-violet-200"
+              className="rounded-lg border border-neutral-300 p-1.5 text-neutral-600 transition hover:border-neutral-400 hover:bg-neutral-100"
               aria-label="Collapse automations panel"
             >
               <ChevronsRight className="size-3.5" />
@@ -150,17 +150,17 @@ export function AutomationsPanel({
                     <span
                       className={`grid size-7 shrink-0 place-items-center rounded-lg ${
                         connector.connected
-                          ? 'bg-emerald-400/12 text-emerald-300'
-                          : 'bg-slate-100/6 text-slate-400'
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-neutral-100 text-neutral-500'
                       }`}
                     >
                       <Mail className="size-3.5" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-medium text-slate-100">
+                      <p className="truncate text-xs font-medium text-neutral-900">
                         {connector.name}
                       </p>
-                      <p className="truncate text-[10px] text-slate-500">
+                      <p className="truncate text-[10px] text-neutral-500">
                         {connector.connected
                           ? `${connector.detail} · synced ${connector.lastSync}`
                           : connector.detail}
@@ -183,8 +183,8 @@ export function AutomationsPanel({
                       }
                       className={`shrink-0 rounded-lg px-2 py-1 text-[10px] font-medium transition ${
                         connector.connected
-                          ? 'border border-slate-500/20 text-slate-400 hover:border-rose-400/40 hover:text-rose-200'
-                          : 'bg-violet-400/90 text-slate-950 hover:brightness-110'
+                          ? 'border border-neutral-300 text-neutral-600 hover:border-neutral-400 hover:bg-neutral-100'
+                          : 'bg-neutral-900 text-white hover:bg-neutral-800'
                       }`}
                     >
                       {connector.connected ? 'Disconnect' : 'Connect'}
@@ -195,12 +195,9 @@ export function AutomationsPanel({
             </Section>
 
             <Section icon={<Sparkles className="size-3.5" />} title="Rules">
-              <div className="panel divide-y divide-slate-500/10 rounded-xl">
+              <div className="panel divide-y divide-neutral-200 rounded-xl">
                 {rules.map((rule) => (
-                  <label
-                    key={rule.id}
-                    className="flex cursor-pointer items-start gap-3 px-3 py-2.5"
-                  >
+                  <label key={rule.id} className="flex cursor-pointer items-start gap-3 px-3 py-2.5">
                     <Switch
                       checked={rule.enabled}
                       onChange={() =>
@@ -212,8 +209,10 @@ export function AutomationsPanel({
                       }
                     />
                     <span className="min-w-0">
-                      <span className="block text-xs font-medium text-slate-100">{rule.title}</span>
-                      <span className="mt-0.5 block text-[11px] leading-relaxed text-slate-400">
+                      <span className="block text-xs font-medium text-neutral-900">
+                        {rule.title}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-relaxed text-neutral-500">
                         {rule.detail}
                       </span>
                     </span>
@@ -226,7 +225,7 @@ export function AutomationsPanel({
               icon={<Inbox className="size-3.5" />}
               title="Inbox"
               action={
-                <span className="flex items-center gap-1 text-[10px] text-slate-500">
+                <span className="flex items-center gap-1 text-[10px] text-neutral-400">
                   <RefreshCw className="size-3" />
                   synced 2 min ago
                 </span>
@@ -265,8 +264,8 @@ function Section({
   return (
     <section className="mb-5 last:mb-0">
       <div className="mb-2 flex items-center gap-2">
-        <span className="text-violet-300">{icon}</span>
-        <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+        <span className="text-neutral-500">{icon}</span>
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
           {title}
         </h2>
         {action && <span className="ml-auto">{action}</span>}
@@ -284,20 +283,20 @@ function Switch({ checked, onChange }: { checked: boolean; onChange: () => void 
       aria-checked={checked}
       onClick={onChange}
       className={`mt-0.5 flex h-4.5 w-8 shrink-0 items-center rounded-full p-0.5 transition ${
-        checked ? 'bg-violet-400' : 'bg-slate-600/70'
+        checked ? 'bg-neutral-900' : 'bg-neutral-300'
       }`}
     >
       <span
-        className={`size-3.5 rounded-full bg-slate-950 transition ${checked ? 'translate-x-3.5' : ''}`}
+        className={`size-3.5 rounded-full bg-white transition ${checked ? 'translate-x-3.5' : ''}`}
       />
     </button>
   );
 }
 
 const STATUS_STYLE: Record<AutomationEmail['status'], { label: string; className: string }> = {
-  new: { label: 'New', className: 'bg-violet-400/15 text-violet-200' },
-  landed: { label: 'Landed', className: 'bg-sky-400/15 text-sky-200' },
-  analysed: { label: 'Analysed', className: 'bg-emerald-400/15 text-emerald-200' },
+  new: { label: 'New', className: 'bg-neutral-900 text-white' },
+  landed: { label: 'Landed', className: 'bg-neutral-100 text-neutral-700' },
+  analysed: { label: 'Analysed', className: 'bg-emerald-50 text-emerald-700' },
 };
 
 function EmailCard({
@@ -314,24 +313,26 @@ function EmailCard({
   const status = STATUS_STYLE[email.status];
 
   return (
-    <article className="panel rounded-xl p-3 transition hover:border-violet-400/30">
+    <article className="panel rounded-xl p-3 transition hover:border-neutral-300">
       <div className="flex items-center gap-2">
-        <span className="grid size-6 shrink-0 place-items-center rounded-md bg-slate-100/8 text-[10px] font-semibold text-slate-300">
+        <span className="grid size-6 shrink-0 place-items-center rounded-md bg-neutral-100 text-[10px] font-semibold text-neutral-700">
           {email.fromName.slice(0, 1)}
         </span>
-        <p className="min-w-0 flex-1 truncate text-xs font-medium text-slate-100">
+        <p className="min-w-0 flex-1 truncate text-xs font-medium text-neutral-900">
           {email.fromName}
         </p>
-        <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-medium ${status.className}`}>
+        <span
+          className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-medium ${status.className}`}
+        >
           {status.label}
         </span>
-        <span className="shrink-0 font-mono text-[10px] text-slate-500">{email.receivedAt}</span>
+        <span className="shrink-0 font-mono text-[10px] text-neutral-400">{email.receivedAt}</span>
       </div>
 
-      <p className="mt-2 line-clamp-2 text-xs font-medium leading-relaxed text-slate-200">
+      <p className="mt-2 line-clamp-2 text-xs font-medium leading-relaxed text-neutral-900">
         {email.subject}
       </p>
-      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-500">
+      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-neutral-500">
         {email.preview}
       </p>
 
@@ -339,9 +340,9 @@ function EmailCard({
         {email.attachments.map((attachment) => (
           <li
             key={attachment.name}
-            className="flex items-center gap-1.5 rounded-lg bg-slate-950/40 px-2 py-1 font-mono text-[10px] text-slate-400"
+            className="flex items-center gap-1.5 rounded-lg bg-neutral-100 px-2 py-1 font-mono text-[10px] text-neutral-600"
           >
-            <Paperclip className="size-3 shrink-0 text-slate-500" />
+            <Paperclip className="size-3 shrink-0 text-neutral-400" />
             <span className="min-w-0 flex-1 truncate">{attachment.name}</span>
             <span className="shrink-0">
               {attachment.fileCount ? `${attachment.fileCount} files · ` : ''}
@@ -356,7 +357,7 @@ function EmailCard({
           type="button"
           onClick={onAnalyse}
           disabled={busy}
-          className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-violet-500 px-2.5 py-1.5 text-[11px] font-medium text-slate-950 transition hover:brightness-110 disabled:opacity-40"
+          className="flex items-center gap-1.5 rounded-lg bg-neutral-900 px-2.5 py-1.5 text-[11px] font-medium text-white transition hover:bg-neutral-800 disabled:opacity-40"
         >
           <Sparkles className="size-3" />
           Analyse these files
@@ -365,13 +366,13 @@ function EmailCard({
           <button
             type="button"
             onClick={onLand}
-            className="rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-[11px] text-slate-300 transition hover:border-sky-400/40 hover:text-sky-100"
+            className="rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[11px] text-neutral-700 transition hover:border-neutral-400 hover:bg-neutral-100"
           >
             Land as CASE
           </button>
         ) : (
-          <span className="flex items-center gap-1 text-[10px] text-slate-500">
-            <CircleCheck className="size-3 text-emerald-400/70" />
+          <span className="flex items-center gap-1 text-[10px] text-neutral-500">
+            <CircleCheck className="size-3 text-emerald-600" />
             in case store
           </span>
         )}

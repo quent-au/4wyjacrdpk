@@ -28,12 +28,9 @@ interface DecisionCardProps {
 type Tab = 'reasons' | 'conditions' | 'json';
 
 const DECISION_STYLE: Record<Decision['decision'], { label: string; className: string }> = {
-  approve: {
-    label: 'Approve',
-    className: 'border-emerald-400/40 bg-emerald-400/15 text-emerald-200',
-  },
-  refuse: { label: 'Refuse', className: 'border-rose-400/40 bg-rose-400/15 text-rose-200' },
-  split: { label: 'Split decision', className: 'border-amber-400/40 bg-amber-400/15 text-amber-200' },
+  approve: { label: 'Approve', className: 'border-emerald-300 bg-emerald-50 text-emerald-800' },
+  refuse: { label: 'Refuse', className: 'border-rose-300 bg-rose-50 text-rose-800' },
+  split: { label: 'Split decision', className: 'border-amber-300 bg-amber-50 text-amber-800' },
 };
 
 export function DecisionCard({
@@ -61,9 +58,9 @@ export function DecisionCard({
   };
 
   return (
-    <div className="animate-rise overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-b from-violet-500/10 to-slate-900/60 backdrop-blur-md">
-      <div className="flex flex-wrap items-start gap-3 border-b border-slate-500/12 px-4 py-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-400/15 text-violet-200">
+    <div className="animate-rise overflow-hidden rounded-2xl border border-neutral-300 bg-white shadow-sm">
+      <div className="flex flex-wrap items-start gap-3 border-b border-neutral-200 px-4 py-4">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-neutral-900 text-white">
           <Gavel className="size-4.5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -73,9 +70,9 @@ export function DecisionCard({
             >
               {style.label}
             </span>
-            <span className="text-sm font-medium text-slate-50">Recommended determination</span>
+            <span className="text-sm font-medium text-neutral-900">Recommended determination</span>
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-neutral-500">
             {bundle ? `${bundle.reference} · ${bundle.name}` : 'Draft recommendation'} ·{' '}
             {decision.reasons.length} reasons · {decision.conditions.length} conditions
             {elapsed !== null ? ` · assessed in ${formatDuration(elapsed)}` : ''}
@@ -84,18 +81,18 @@ export function DecisionCard({
         <button
           type="button"
           onClick={copyJson}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-[11px] text-slate-300 transition hover:border-violet-400/40 hover:text-violet-100"
+          className="flex shrink-0 items-center gap-1.5 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[11px] text-neutral-700 transition hover:border-neutral-400 hover:bg-neutral-100"
         >
-          {copied ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
+          {copied ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
           {copied ? 'Copied' : 'Copy JSON'}
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 border-b border-slate-500/12 px-4 py-3">
+      <div className="flex flex-wrap gap-1.5 border-b border-neutral-200 bg-neutral-50 px-4 py-3">
         {POLICY_CHIPS.map((chip) => (
           <span
             key={chip}
-            className="rounded-md border border-slate-500/20 bg-slate-100/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-300"
+            className="rounded-md border border-neutral-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-700"
           >
             {chip}
           </span>
@@ -129,12 +126,12 @@ export function DecisionCard({
             {decision.reasons.map((reason, index) => (
               <li
                 key={index}
-                className="flex gap-3 rounded-xl border border-slate-500/12 bg-slate-950/30 p-3"
+                className="flex gap-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3"
               >
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-slate-100/8 font-mono text-[10px] text-slate-300">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-white font-mono text-[10px] text-neutral-700 shadow-sm">
                   {index + 1}
                 </span>
-                <p className="text-[13px] leading-relaxed text-slate-300">
+                <p className="text-[13px] leading-relaxed text-neutral-700">
                   {highlightReferences(reason)}
                 </p>
               </li>
@@ -147,21 +144,18 @@ export function DecisionCard({
             {decision.conditions.map((condition, index) => {
               const [body, reason] = splitCondition(condition);
               return (
-                <li
-                  key={index}
-                  className="rounded-xl border border-slate-500/12 bg-slate-950/30 p-3"
-                >
+                <li key={index} className="rounded-xl border border-neutral-200 bg-neutral-50 p-3">
                   <div className="flex gap-3">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-violet-400/15 font-mono text-[10px] text-violet-200">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-neutral-900 font-mono text-[10px] text-white">
                       {index + 1}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[13px] leading-relaxed text-slate-300">
+                      <p className="text-[13px] leading-relaxed text-neutral-700">
                         {highlightReferences(body)}
                       </p>
                       {reason && (
-                        <p className="mt-2 border-l-2 border-slate-500/25 pl-2.5 text-[11px] leading-relaxed text-slate-500">
-                          <span className="font-medium text-slate-400">Reason: </span>
+                        <p className="mt-2 border-l-2 border-neutral-300 pl-2.5 text-[11px] leading-relaxed text-neutral-500">
+                          <span className="font-medium text-neutral-600">Reason: </span>
                           {highlightReferences(reason)}
                         </p>
                       )}
@@ -174,31 +168,31 @@ export function DecisionCard({
         )}
 
         {tab === 'json' && (
-          <pre className="overflow-x-auto rounded-xl border border-slate-500/12 bg-slate-950/60 p-3 font-mono text-[11px] leading-relaxed text-slate-300">
+          <pre className="overflow-x-auto rounded-xl border border-neutral-200 bg-neutral-50 p-3 font-mono text-[11px] leading-relaxed text-neutral-700">
             {JSON.stringify(decision, null, 2)}
           </pre>
         )}
       </div>
 
-      <div className="border-t border-slate-500/12 bg-slate-950/40 px-4 py-3.5">
+      <div className="border-t border-neutral-200 bg-neutral-50 px-4 py-3.5">
         {phase === 'confirmed' ? (
           <div className="flex flex-wrap items-center gap-2.5">
-            <CircleCheck className="size-4 shrink-0 text-emerald-400" />
-            <p className="text-[13px] text-emerald-100">
+            <CircleCheck className="size-4 shrink-0 text-emerald-600" />
+            <p className="text-[13px] text-emerald-800">
               Confirmed by Rowan Hale{confirmedAt ? ` at ${formatClock(confirmedAt)}` : ''}. Draft
               decision notice generated with {decision.conditions.length} conditions.
             </p>
           </div>
         ) : phase === 'changes-requested' ? (
           <div className="flex flex-wrap items-start gap-2.5">
-            <MessageSquareWarning className="mt-0.5 size-4 shrink-0 text-orange-300" />
+            <MessageSquareWarning className="mt-0.5 size-4 shrink-0 text-orange-600" />
             <div className="min-w-0">
-              <p className="text-[13px] text-orange-100">
+              <p className="text-[13px] text-orange-800">
                 Changes requested. The determination agent will re-run against the amended
                 instruction.
               </p>
               {reviewNote && (
-                <p className="mt-1 rounded-lg border border-orange-400/20 bg-orange-400/5 px-2.5 py-1.5 text-xs text-orange-100/80">
+                <p className="mt-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-xs text-orange-800">
                   “{reviewNote}”
                 </p>
               )}
@@ -206,7 +200,7 @@ export function DecisionCard({
           </div>
         ) : (
           <>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-600">
               Nothing is issued until you confirm. Review the reasons and conditions, then approve
               the recommendation or send it back with a note.
             </p>
@@ -214,7 +208,7 @@ export function DecisionCard({
               <button
                 type="button"
                 onClick={onConfirm}
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 px-3.5 py-2 text-sm font-medium text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110"
+                className="flex items-center gap-2 rounded-xl bg-neutral-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-neutral-800"
               >
                 <Check className="size-4" strokeWidth={2.6} />
                 Confirm recommendation
@@ -222,7 +216,7 @@ export function DecisionCard({
               <button
                 type="button"
                 onClick={() => setNoteOpen((prev) => !prev)}
-                className="flex items-center gap-2 rounded-xl border border-slate-500/25 px-3.5 py-2 text-sm text-slate-200 transition hover:border-orange-400/40 hover:text-orange-100"
+                className="flex items-center gap-2 rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-sm text-neutral-900 transition hover:border-neutral-400 hover:bg-neutral-100"
               >
                 <MessageSquareWarning className="size-4" />
                 Request changes
@@ -236,13 +230,13 @@ export function DecisionCard({
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
                   placeholder="What should the agent reconsider? e.g. re-check whether Market Lane sits inside the conservation area boundary."
-                  className="w-full resize-none rounded-xl border border-slate-500/20 bg-slate-950/50 px-3 py-2.5 text-[13px] text-slate-100 placeholder:text-slate-500 focus:border-orange-400/40 focus:outline-none"
+                  className="w-full resize-none rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-500 focus:outline-none"
                 />
                 <button
                   type="button"
                   disabled={note.trim().length === 0}
                   onClick={() => onRequestChanges(note.trim())}
-                  className="mt-2 rounded-xl bg-orange-400/90 px-3.5 py-2 text-sm font-medium text-slate-950 transition hover:brightness-110 disabled:opacity-40"
+                  className="mt-2 rounded-xl bg-neutral-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-40"
                 >
                   Send back to the agent
                 </button>
@@ -272,8 +266,8 @@ function TabButton({
       onClick={onClick}
       className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition ${
         active
-          ? 'bg-slate-100/10 text-slate-100'
-          : 'text-slate-400 hover:bg-slate-100/5 hover:text-slate-200'
+          ? 'bg-neutral-900 text-white'
+          : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
       }`}
     >
       {icon}

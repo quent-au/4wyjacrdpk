@@ -1,12 +1,4 @@
-import {
-  Database,
-  Gavel,
-  Inbox,
-  Plus,
-  ScrollText,
-  Settings,
-  Sparkles,
-} from 'lucide-react';
+import { Database, Gavel, Inbox, Plus, ScrollText, Settings, Sparkles } from 'lucide-react';
 import type { CaseBundle, RunPhase } from '../types';
 
 interface SidebarProps {
@@ -31,21 +23,21 @@ export function Sidebar({
   automationCount,
 }: SidebarProps) {
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-500/12 bg-slate-950/40 px-4 py-5 lg:flex">
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-neutral-200 bg-neutral-50 px-4 py-5 lg:flex">
       <div className="flex items-center gap-2.5">
-        <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 text-slate-950 shadow-lg shadow-sky-500/20">
-          <Gavel className="size-4.5" strokeWidth={2.4} />
+        <span className="grid size-9 place-items-center rounded-xl bg-neutral-900 text-white">
+          <Gavel className="size-4.5" strokeWidth={2.2} />
         </span>
         <div className="leading-tight">
-          <p className="text-sm font-semibold tracking-tight text-slate-50">Determina</p>
-          <p className="text-[11px] text-slate-400">AI planning casework</p>
+          <p className="text-sm font-semibold tracking-tight text-neutral-900">Determina</p>
+          <p className="text-[11px] text-neutral-500">AI planning casework</p>
         </div>
       </div>
 
       <button
         type="button"
         onClick={onNewCase}
-        className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-slate-500/20 bg-slate-100/5 px-3 py-2.5 text-sm font-medium text-slate-100 transition hover:border-sky-400/40 hover:bg-sky-400/10"
+        className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm font-medium text-neutral-900 transition hover:border-neutral-400 hover:bg-neutral-100"
       >
         <Plus className="size-4" />
         New case
@@ -65,15 +57,15 @@ export function Sidebar({
       </nav>
 
       <div className="mt-7 min-h-0 flex-1 overflow-y-auto">
-        <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+        <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
           Recent
         </p>
         <ul className="mt-2 space-y-1">
           {bundle && (
             <li>
-              <div className="rounded-xl border border-sky-400/30 bg-sky-400/10 px-3 py-2.5">
-                <p className="truncate text-xs font-medium text-sky-100">{bundle.reference}</p>
-                <p className="mt-0.5 truncate text-[11px] text-sky-200/70">
+              <div className="rounded-xl border border-neutral-900/15 bg-white px-3 py-2.5 shadow-sm">
+                <p className="truncate text-xs font-medium text-neutral-900">{bundle.reference}</p>
+                <p className="mt-0.5 truncate text-[11px] text-neutral-500">
                   {bundle.files.length} files ·{' '}
                   {phase === 'confirmed'
                     ? 'Confirmed'
@@ -86,14 +78,14 @@ export function Sidebar({
           )}
           {RECENT_CASES.map((item) => (
             <li key={item.reference}>
-              <div className="rounded-xl px-3 py-2.5 transition hover:bg-slate-100/5">
-                <p className="truncate text-xs font-medium text-slate-300">{item.reference}</p>
-                <p className="mt-0.5 truncate text-[11px] text-slate-500">{item.site}</p>
+              <div className="rounded-xl px-3 py-2.5 transition hover:bg-neutral-100">
+                <p className="truncate text-xs font-medium text-neutral-700">{item.reference}</p>
+                <p className="mt-0.5 truncate text-[11px] text-neutral-500">{item.site}</p>
                 <span
                   className={`mt-1.5 inline-block rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
                     item.outcome === 'Approved'
-                      ? 'bg-emerald-400/10 text-emerald-300'
-                      : 'bg-rose-400/10 text-rose-300'
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'bg-rose-50 text-rose-700'
                   }`}
                 >
                   {item.outcome}
@@ -104,13 +96,13 @@ export function Sidebar({
         </ul>
       </div>
 
-      <div className="mt-4 flex items-center gap-2.5 border-t border-slate-500/12 pt-4">
-        <span className="grid size-8 place-items-center rounded-full bg-slate-100/10 text-xs font-semibold text-slate-200">
+      <div className="mt-4 flex items-center gap-2.5 border-t border-neutral-200 pt-4">
+        <span className="grid size-8 place-items-center rounded-full bg-neutral-200 text-xs font-semibold text-neutral-700">
           RH
         </span>
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-xs font-medium text-slate-200">Rowan Hale</p>
-          <p className="truncate text-[11px] text-slate-500">Senior case officer</p>
+          <p className="truncate text-xs font-medium text-neutral-900">Rowan Hale</p>
+          <p className="truncate text-[11px] text-neutral-500">Senior case officer</p>
         </div>
       </div>
     </aside>
@@ -136,14 +128,18 @@ function NavItem({
       onClick={onClick}
       className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition ${
         active
-          ? 'bg-slate-100/8 text-slate-100'
-          : 'text-slate-400 hover:bg-slate-100/5 hover:text-slate-200'
+          ? 'bg-neutral-900 text-white'
+          : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
       }`}
     >
-      <span className={active ? 'text-sky-300' : 'text-slate-500'}>{icon}</span>
+      <span className={active ? 'text-white' : 'text-neutral-400'}>{icon}</span>
       {label}
       {badge ? (
-        <span className="ml-auto rounded-md bg-sky-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-200">
+        <span
+          className={`ml-auto rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+            active ? 'bg-white/20 text-white' : 'bg-neutral-200 text-neutral-700'
+          }`}
+        >
           {badge}
         </span>
       ) : null}
