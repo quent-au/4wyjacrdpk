@@ -144,6 +144,21 @@ export default function App() {
     launch(state.bundle);
   }, [launch, openFolder, showHint, state.bundle, state.phase]);
 
+  // `?demo=sample` opens straight into a run, `&skip=1` lands on the decision.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (autoStarted.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const id = window.setTimeout(() => {
+      autoStarted.current = true;
+      if (params.has('panel')) setAutomationsOpen(true);
+      if (params.get('demo') !== 'sample') return;
+      loadDemoCase();
+      if (params.has('skip')) skipAhead();
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [loadDemoCase, skipAhead]);
+
   useEffect(() => {
     if (!state.startedAt || state.finishedAt) return;
     const id = window.setInterval(() => setNow(Date.now()), 100);

@@ -14,7 +14,7 @@ export function highlightReferences(text: string): ReactNode[] {
     nodes.push(
       <span
         key={`${index}-${match[0]}`}
-        className="rounded bg-sky-400/10 px-1 py-0.5 font-medium text-sky-200"
+        className="font-medium text-sky-200 underline decoration-sky-400/30 decoration-dotted underline-offset-2"
       >
         {match[0]}
       </span>,

@@ -76,9 +76,11 @@ export function PromptBar({
               }
             }}
             placeholder={
-              locked
+              busy || phase === 'ingesting' || phase === 'reading' || phase === 'deciding'
                 ? 'The agents are working on this case…'
-                : 'Ask for an assessment, or describe what to check…'
+                : locked
+                  ? 'Reset the case to start another assessment…'
+                  : 'Ask for an assessment, or describe what to check…'
             }
             className="w-full resize-none bg-transparent px-1 text-sm leading-relaxed text-slate-100 placeholder:text-slate-500 focus:outline-none"
           />

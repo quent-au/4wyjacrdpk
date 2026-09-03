@@ -17,8 +17,17 @@ npm install
 npm run dev
 ```
 
-Then open the printed URL. `npm run build` produces a production bundle and `npm run lint` runs
-oxlint.
+Then open the printed URL (http://localhost:5173). `npm run build` produces a production bundle and
+`npm run lint` runs oxlint.
+
+Handy links for showing the demo without touching the file picker:
+
+| URL | Opens on |
+| --- | --- |
+| `/` | The upload screen |
+| `/?demo=sample` | A live run over the sample case, streaming tool calls |
+| `/?demo=sample&skip=1` | The finished recommendation, awaiting confirmation |
+| `/?panel=1` | The upload screen with the automations panel expanded |
 
 ## What the demo does
 
